@@ -8,7 +8,7 @@ import { collectionKind, collectionTitle, photoAlt, useI18n } from "@/i18n";
 import { withBase } from "@/lib/base";
 
 const whatsappUrl = "https://wa.me/237690297669";
-const emailAddress = "eliefridolin@mail.com";
+const emailAddress = "eliefridolin@gmail.com";
 const cvPath = withBase("/cv-fridolin-ndjock.pdf");
 const heroPortraits = [
   { src: withBase("/portfolio/photo/01-img-4862.webp"), alt: { fr: "Portrait studio en couleur de Fridolin Élie Ndjock, assis en chemise grise.", en: "Colour studio portrait of Fridolin Élie Ndjock, seated in a grey shirt." } },
