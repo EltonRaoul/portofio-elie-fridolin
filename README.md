@@ -1,13 +1,29 @@
 # Portfolio — Fridolin Élie Ndjock
 
-Site React (Vite + Tailwind) issu du modèle Manus, avec bouton **FR / EN** et version **GitHub Pages**.
+Site **100 % statique** React 19 + Vite 7 + TypeScript + Tailwind CSS 4, avec bouton **FR / EN**.
+Aucun serveur, aucune base de données : le code est sur GitHub, l'hébergement se fait sur **Vercel**.
 
 ## Commandes
 - `pnpm install` : installe les dépendances (une seule fois).
-- `pnpm dev:static` : aperçu local sur http://localhost:3000
-- `pnpm build:github` : construit le site pour GitHub Pages dans `dist/github`
-  (copiez le **contenu** de ce dossier à la racine du dépôt GitHub, y compris le fichier caché `.nojekyll`).
+- `pnpm dev` : aperçu de développement sur http://localhost:3000
+- `pnpm build` : compile le site dans `dist/`
+- `pnpm preview` : sert `dist/` sur http://localhost:4173 (**c'est ainsi qu'il faut tester le site compilé**)
 - `pnpm check` : vérifie le code TypeScript.
+- `pnpm build:github` (facultatif) : version GitHub Pages dans `dist-github/`.
+
+> ⚠️ N'ouvrez pas `index.html` par double-clic (adresse `file://...`) : le navigateur bloque alors
+> les scripts JavaScript modernes et seuls les textes de secours s'affichent. Le site doit toujours
+> être servi par un serveur (`pnpm preview`, Vercel, GitHub Pages).
+
+## Déploiement sur Vercel (automatique depuis GitHub)
+1. Poussez ce dossier (sans `node_modules` ni `dist`) dans votre dépôt GitHub.
+2. Sur vercel.com → **Add New… → Project** → importez le dépôt.
+3. Vercel lit `vercel.json` : framework Vite, commande `pnpm build`, dossier de sortie `dist`.
+   Ne changez rien et cliquez sur **Deploy**.
+4. Chaque `git push` sur la branche principale redéploie automatiquement le site.
+
+`vercel.json` redirige toutes les URL (`/projets`, `/projets/:slug`) vers `index.html`,
+pour que les liens directs et le rafraîchissement de page fonctionnent.
 
 ## Où modifier quoi
 - Textes de l'accueil : `client/src/pages/Home.tsx`
@@ -18,5 +34,5 @@ Site React (Vite + Tailwind) issu du modèle Manus, avec bouton **FR / EN** et v
   les titres/descriptions anglais des dossiers sont dans `client/src/i18n.tsx`.
 - Styles : `client/src/index.css` et `client/src/reference-fidelity.css`
 
-Le choix de langue est mémorisé dans le navigateur. Les chemins d'images passent par `withBase()`
-(`client/src/lib/base.ts`) pour que le site fonctionne aussi dans un sous-dossier `nom.github.io/depot/`.
+Les chemins d'images passent par `withBase()` (`client/src/lib/base.ts`) pour que le site
+fonctionne aussi dans un sous-dossier `nom.github.io/depot/`.

@@ -1,5 +1,6 @@
-// Prépare dist/public (produit par « vite build ») pour GitHub Pages.
-// Résultat : dist/github, à déposer tel quel à la racine du dépôt GitHub.
+// Prépare dist (produit par « vite build ») pour GitHub Pages (option facultative ;
+// l'hébergement principal est Vercel, qui utilise directement dist).
+// Résultat : dist-github, à déposer tel quel à la racine du dépôt GitHub.
 //  - le site fonctionne à https://NOM.github.io/DEPOT/ comme à la racine d'un domaine ;
 //  - 404.html permet d'ouvrir directement /projets et /projets/:slug ;
 //  - .nojekyll empêche GitHub de retraiter les fichiers.
@@ -7,20 +8,16 @@ import fs from "node:fs";
 import path from "node:path";
 
 const root = path.resolve(import.meta.dirname, "..");
-const source = path.join(root, "dist/public");
-const target = path.join(root, "dist/github");
+const source = path.join(root, "dist");
+const target = path.join(root, "dist-github");
 
 if (!fs.existsSync(path.join(source, "index.html"))) {
-  console.error("dist/public/index.html introuvable : lancez d'abord « pnpm build:static ».");
+  console.error("dist/index.html introuvable : lancez d'abord « pnpm build ».");
   process.exit(1);
 }
 
 fs.rmSync(target, { recursive: true, force: true });
 fs.cpSync(source, target, { recursive: true });
-// Fichiers propres à l'environnement Manus, inutiles en ligne.
-fs.rmSync(path.join(target, "__manus__"), { recursive: true, force: true });
-fs.rmSync(path.join(target, "manus-routes.json"), { force: true });
-fs.rmSync(path.join(target, ".gitkeep"), { force: true });
 
 let html = fs.readFileSync(path.join(target, "index.html"), "utf8");
 
@@ -33,13 +30,11 @@ if (!moduleScripts.length || !stylesheets.length) {
 }
 for (const match of [...moduleScripts, ...stylesheets, ...preloads]) html = html.replace(match[0], "");
 html = html.replace(/<link rel="icon"[^>]*>\s*/, "");
-html = html.replace(/<script src="\/api\/platform\/config\.js"><\/script>\s*/, "");
 html = html.replace('href="/cv-fridolin-ndjock.pdf"', 'href="cv-fridolin-ndjock.pdf"');
 
 const files = [
   ["link", { rel: "icon", type: "image/webp", href: "/portfolio/photo/01-img-4862.webp" }],
   ...stylesheets.map((m) => ["link", { rel: "stylesheet", href: m[1] }]),
-  ["script", { src: "/api/platform/config.js" }],
   ...moduleScripts.map((m) => ["script", { type: "module", src: m[1] }]),
 ];
 const calls = files
@@ -81,4 +76,4 @@ Site déjà construit, prêt pour **GitHub Pages**.
 Pages : accueil, /projets et /projets/:slug ; bouton FR / EN.
 `,
 );
-console.log("Version GitHub Pages prête dans dist/github");
+console.log("Version GitHub Pages prête dans dist-github");

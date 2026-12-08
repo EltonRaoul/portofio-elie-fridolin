@@ -4,6 +4,8 @@
 
 # Build outputs
 dist/
+dist-github/
+.vercel/
 build/
 *.dist
 
