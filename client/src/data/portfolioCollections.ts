@@ -374,6 +374,15 @@ const rawCollections: PortfolioCollection[] = [
         "alt": "Sosan — sosan copie",
         "width": 1080,
         "height": 1250
+      },
+      {
+        "src": "/portfolio/sosan/10-sosan_support.jpeg",
+        "label": "sosan support",
+        "source": "sosan_support.jpeg",
+        "subfolder": "",
+        "alt": "Sosan — sosan support",
+        "width": 1080,
+        "height": 1250
       }
     ]
   },
